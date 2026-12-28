@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# AgentMesh runtime & secrets
+.keys/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+logs/
+*.log
+.env

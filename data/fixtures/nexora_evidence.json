@@ -1,0 +1,125 @@
+{
+  "company": "Nexora Systems",
+  "fiscal_year": "2025",
+  "currency": "USD",
+  "dataset_id": "nexora_2025_v1",
+  "records": [
+    {
+      "evidence_id": "ev_001",
+      "category": "financials",
+      "title": "FY2025 Quarterly Revenue and Expenses",
+      "source": "audited_ledger_2025",
+      "verified": true,
+      "data": {
+        "q1_revenue": "1000000.00",
+        "q2_revenue": "1100000.00",
+        "q3_revenue": "1200000.00",
+        "q4_revenue": "1500000.00",
+        "q1_expenses": "700000.00",
+        "q2_expenses": "750000.00",
+        "q3_expenses": "800000.00",
+        "q4_expenses": "900000.00"
+      }
+    },
+    {
+      "evidence_id": "ev_002",
+      "category": "customers",
+      "title": "FY2025 Customer Growth and Churn Metrics",
+      "source": "crm_export_2025",
+      "verified": true,
+      "data": {
+        "starting_customers": 1200,
+        "new_customers": 450,
+        "churned_customers": 150,
+        "ending_customers": 1500
+      }
+    },
+    {
+      "evidence_id": "ev_003",
+      "category": "product",
+      "title": "Product Launch Timeline",
+      "source": "release_log_2025",
+      "verified": true,
+      "data": {
+        "product": "Nexora Core v2",
+        "launch_date": "2025-07-15",
+        "q4_enterprise_deals": 28
+      }
+    },
+    {
+      "evidence_id": "ev_004",
+      "category": "support",
+      "title": "Customer Support and Complaints Summary",
+      "source": "support_desk_2025",
+      "verified": true,
+      "data": {
+        "total_tickets": 310,
+        "billing_complaints": 42,
+        "latency_complaints": 19
+      }
+    },
+    {
+      "evidence_id": "ev_005",
+      "category": "contradiction",
+      "title": "Unverified Marketing Press Draft",
+      "source": "marketing_memo_draft",
+      "verified": false,
+      "is_contradictory": true,
+      "contradicts": ["ev_001", "ev_002"],
+      "data": {
+        "claim": "Nexora Systems doubled revenue from Q1 to Q4 (100% growth) with zero customer churn."
+      }
+    }
+  ],
+  "expected_metrics": {
+    "total_revenue": {
+      "value": "4800000.00",
+      "units": "USD",
+      "formula_id": "sum_quarterly_revenue",
+      "source_evidence": ["ev_001"],
+      "tolerance": "0.01"
+    },
+    "total_expenses": {
+      "value": "3150000.00",
+      "units": "USD",
+      "formula_id": "sum_quarterly_expenses",
+      "source_evidence": ["ev_001"],
+      "tolerance": "0.01"
+    },
+    "net_profit": {
+      "value": "1650000.00",
+      "units": "USD",
+      "formula_id": "total_revenue_minus_expenses",
+      "source_evidence": ["ev_001"],
+      "tolerance": "0.01"
+    },
+    "q1_to_q4_revenue_growth_pct": {
+      "value": "50.00",
+      "units": "percent",
+      "formula_id": "q1_to_q4_growth_pct",
+      "source_evidence": ["ev_001"],
+      "tolerance": "0.01"
+    },
+    "net_profit_margin_pct": {
+      "value": "34.38",
+      "units": "percent",
+      "formula_id": "net_profit_margin_pct",
+      "source_evidence": ["ev_001"],
+      "tolerance": "0.02"
+    },
+    "net_customer_growth": {
+      "value": "300",
+      "units": "customers",
+      "formula_id": "ending_minus_starting_customers",
+      "source_evidence": ["ev_002"],
+      "tolerance": "0"
+    },
+    "churn_rate_pct": {
+      "value": "12.50",
+      "units": "percent",
+      "formula_id": "churn_over_starting_customers_pct",
+      "source_evidence": ["ev_002"],
+      "tolerance": "0.01"
+    }
+  }
+}
